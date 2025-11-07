@@ -1,0 +1,58 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = htmlspecialchars($_POST['name']);
+    $class = htmlspecialchars($_POST['class']);
+    $reason = htmlspecialchars($_POST['reason']);
+    $duration = htmlspecialchars($_POST['duration']);
+    $date = htmlspecialchars($_POST['date']);
+
+    // Normally, you would save this to a database
+    // But for now, we just display a confirmation message
+    echo "
+    <html>
+    <head>
+      <title>Exeat Submitted</title>
+      <style>
+        body {
+          font-family: Poppins, sans-serif;
+          background-color: #e6faff;
+          color: #004d56;
+          text-align: center;
+          padding: 50px;
+        }
+        .card {
+          background: white;
+          padding: 2rem;
+          border-radius: 10px;
+          display: inline-block;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        a {
+          display: inline-block;
+          margin-top: 1rem;
+          text-decoration: none;
+          color: white;
+          background-color: #00bcd4;
+          padding: 0.6rem 1.2rem;
+          border-radius: 6px;
+        }
+        a:hover {
+          background-color: #0097a7;
+        }
+      </style>
+    </head>
+    <body>
+      <div class='card'>
+        <h2>Exeat Request Submitted Successfully</h2>
+        <p><strong>Name:</strong> $name</p>
+        <p><strong>Class:</strong> $class</p>
+        <p><strong>Reason:</strong> $reason</p>
+        <p><strong>Duration:</strong> $duration day(s)</p>
+        <p><strong>Date:</strong> $date</p>
+        <a href='index.html'>Back to Form</a>
+      </div>
+    </body>
+    </html>
+    ";
+}
+?>
